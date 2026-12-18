@@ -29,6 +29,12 @@ no external dependencies, works offline).
 
 Desktop software and computer-keyboard shortcuts are deliberately left out.
 
+## Front panel guide
+
+[`docs/maschine-front-panel-layout.md`](docs/maschine-front-panel-layout.md) is a text map of the
+MASCHINE+ top panel: every button, knob, pad and display, where it sits, and its SHIFT label,
+plus a quick "where is it?" index.
+
 ## Using it
 
 - **Search**: type in the box at the top (press `/` to jump to it, `Esc` to clear). Every word
