@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MASCHINE+ Standalone Shortcuts Cheatsheet</title>
+<meta name="description" content="Hardware button combinations and shortcuts for Native Instruments MASCHINE+ in standalone mode, organised by task.">
+<style>
+  :root {
+    --bg: #111214;
+    --panel: #1a1c1f;
+    --panel-2: #222529;
+    --line: #2e3237;
+    --text: #e8e9eb;
+    --muted: #9aa0a8;
+    --accent: #ff6a2b;
+    --accent-soft: rgba(255,106,43,.14);
+    --key-bg: #2b2f35;
+    --key-top: #3a3f46;
+    --key-text: #f4f5f6;
+    --mark: #ffd34d;
+    --radius: 8px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f4f2;
+      --panel: #ffffff;
+      --panel-2: #f7f7f5;
+      --line: #e1e1dc;
+      --text: #1b1c1e;
+      --muted: #5f646b;
+      --accent: #d94e12;
+      --accent-soft: rgba(217,78,18,.09);
+      --key-bg: #ecedee;
+      --key-top: #ffffff;
+      --key-text: #1b1c1e;
+      --mark: #ffe27a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 150px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  .title-row { display: flex; align-items: center; gap: 16px; padding: 14px 0 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; letter-spacing: .2px; white-space: nowrap; }
+  h1 span { color: var(--accent); }
+  .search {
+    flex: 1 1 280px; display: flex; align-items: center; gap: 8px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 0 10px;
+  }
+  .search:focus-within { border-color: var(--accent); }
+  .search input {
+    flex: 1; border: 0; outline: 0; background: transparent; color: var(--text);
+    font: inherit; padding: 9px 0;
+  }
+  .search svg { flex: none; opacity: .6; }
+  .search .count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .search button {
+    border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1;
+    padding: 2px 4px; visibility: hidden;
+  }
+  .search.has-value button { visibility: visible; }
+  nav.sections { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 12px; }
+  @media (max-width: 760px) { nav.sections { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } }
+  nav.sections a {
+    flex: none; text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 600;
+    padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel);
+  }
+  nav.sections a:hover { color: var(--text); border-color: var(--accent); }
+  nav.sections a.active { color: #fff; background: var(--accent); border-color: var(--accent); }
+  nav.sections a.empty { opacity: .35; }
+
+  main { padding: 18px 0 60px; }
+  .intro { color: var(--muted); font-size: 14px; margin: 4px 0 22px; max-width: 900px; }
+  .intro p { margin: 0 0 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+  .legend > span { display: inline-flex; align-items: center; gap: 6px; }
+
+  section.area { margin: 0 0 34px; }
+  section.area > h2 {
+    font-size: 18px; margin: 0 0 4px; display: flex; align-items: baseline; gap: 10px;
+    border-bottom: 2px solid var(--accent); padding-bottom: 6px;
+  }
+  section.area > h2 small { font-size: 13px; font-weight: 500; color: var(--muted); }
+  section.area > p.blurb { color: var(--muted); font-size: 13.5px; margin: 6px 0 14px; }
+  .groups { columns: 2 480px; column-gap: 14px; }
+  .groups > .group { break-inside: avoid; margin: 0 0 14px; }
+  .group { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .group h3 {
+    margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--accent);
+    background: var(--panel-2); padding: 8px 14px; border-bottom: 1px solid var(--line);
+  }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 8px 14px; vertical-align: top; border-top: 1px solid var(--line); }
+  tr:first-child td { border-top: 0; }
+  td.task { width: 40%; font-weight: 600; }
+  td.combo { line-height: 2; }
+  .note { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+  .ref { font-size: 11px; color: var(--muted); font-weight: 500; white-space: nowrap; margin-left: 4px; opacity: .8; }
+  kbd {
+    display: inline-block; font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--key-text);
+    background: linear-gradient(var(--key-top), var(--key-bg));
+    border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px;
+    padding: 4px 7px; margin: 0 1px; white-space: nowrap; vertical-align: 1px;
+  }
+  kbd.shift { background: var(--accent); color: #fff; border-color: color-mix(in srgb, var(--accent) 70%, #000); }
+  kbd.pad { border-radius: 3px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .sep { color: var(--muted); font-size: 12px; margin: 0 2px; }
+  mark { background: var(--mark); color: #000; border-radius: 2px; padding: 0 1px; }
+  .hidden { display: none !important; }
+  .noresults { display: none; text-align: center; color: var(--muted); padding: 40px 0; }
+  .noresults.show { display: block; }
+  footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding: 18px 0 30px; }
+  footer p { margin: 0 0 6px; }
+  .totop {
+    position: fixed; right: 18px; bottom: 18px; width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 18px;
+    cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .totop.show { opacity: 1; pointer-events: auto; }
+  @media print {
+    header.top { position: static; backdrop-filter: none; }
+    nav.sections, .search, .totop { display: none; }
+    body { background: #fff; color: #000; font-size: 11px; }
+    .group { break-inside: avoid; border-color: #ccc; }
+    .groups { columns: 2; }
+    kbd { background: #f1f1f1; color: #000; border-color: #aaa; }
+    kbd.shift { background: #000; color: #fff; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="title-row">
+      <h1><span>MASCHINE+</span> Shortcuts</h1>
+      <label class="search" id="searchBox">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search tasks or buttons, e.g. quantize, duplicate, SHIFT + Pad…" autocomplete="off" spellcheck="false" aria-label="Search shortcuts">
+        <span class="count" id="count"></span>
+        <button type="button" id="clear" aria-label="Clear search">&times;</button>
+      </label>
+    </div>
+    <nav class="sections" id="nav" aria-label="Sections"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <p>Every hardware button combination described in the official <strong>MASCHINE+ manual</strong> (software 1.4.0), organised by what you want to do. Standalone mode, hardware only.</p>
+    <div class="legend">
+      <span><kbd class="shift">SHIFT</kbd> hold first</span>
+      <span><kbd>A</kbd><span class="sep">+</span><kbd>B</kbd> hold A, press B</span>
+      <span><kbd>A</kbd><span class="sep">→</span><kbd>B</kbd> press A, then B</span>
+      <span><kbd class="pad">Pad 5</kbd> pads are numbered 1–16 from bottom-left</span>
+      <span><kbd>Button 1–8</kbd> buttons above the displays</span>
+      <span><kbd>Knob 1–8</kbd> knobs below the displays</span>
+      <span>§ = manual section</span>
+    </div>
+  </div>
+  <div id="content"></div>
+  <div class="noresults" id="noresults">No shortcuts match that search.</div>
+</main>
+
+<footer class="wrap">
+  <p>Source: <em>MASCHINE+ Manual</em> (English, 13 May 2022, software 1.4.0) by Native Instruments. Section numbers refer to that manual.</p>
+  <p>Unofficial community reference. Not affiliated with or endorsed by Native Instruments. MASCHINE is a trademark of Native Instruments GmbH.</p>
+</footer>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+/*
+  Combo markup: [KEY] renders as a keycap. Everything else is plain text.
+  Use " + " for "hold and press" and " → " for "then".
+  Each item: [task, combo, note (optional), manual section (optional)]
+*/
+const DATA = [
+{
+  id: "general", title: "General & Navigation",
+  blurb: "Undo, mode pinning, focus, and getting around parameter pages.",
+  groups: [
+    { title: "Undo / redo", items: [
+      ["Undo", "[SHIFT] + [Pad 1]", "UNDO", "12.2.1"],
+      ["Redo", "[SHIFT] + [Pad 2]", "REDO", "12.2.1"],
+      ["Step undo (one action at a time)", "[SHIFT] + [Pad 3]", "STEP UNDO", "6.3"],
+      ["Step redo", "[SHIFT] + [Pad 4]", "STEP REDO", "6.3"]
+    ]},
+    { title: "Modes & pinning", items: [
+      ["Pin / unpin a mode (keep it active after releasing)", "Hold mode button + [Button 1]", "Works for every button in the column left of the pads, plus NOTE REPEAT. Press Button 1 again to unpin.", "6.2"],
+      ["Pin Auto (modulation) mode", "[SHIFT] + [AUTO]", "Auto unpins itself when you leave the mode.", "6.2"],
+      ["Enter Navigate mode", "[SHIFT] + [VARIATION]", "Pinned by default. Pads and displays zoom/scroll Patterns and Scenes.", "5.1.6"],
+      ["Jump straight to a parameter page", "Hold [SHIFT] + [VARIATION] → [Button 2] (PAGE NAV) → [Pad]", "Button 7/8 shows previous/next 16 pages.", "6.6"]
+    ]},
+    { title: "Focus & levels", items: [
+      ["Show Channel properties", "[CHANNEL]", "", "5.1.1"],
+      ["Show Plug-ins", "[PLUG-IN]", "", "5.1.1"],
+      ["Switch between Master / Group / Sound", "[CHANNEL] or [PLUG-IN] → [Button 1] / [Button 2] / [Button 3]", "", "6.5"],
+      ["Step through plug-ins / property sets", "[Button 5] / [Button 6]", "Or move the 4-D encoder.", "6.6"],
+      ["Change parameter page", "[◀ Page] / [Page ▶]", "A half-lit Page button means there is another page that way.", "6.6"],
+      ["Fine adjustment of any knob", "Hold [SHIFT] + turn [Knob 1–8]", "", "6.6"],
+      ["Focus a Group in another bank", "[SHIFT] + [Group A–H]", "Selects the Group bank, then press the Group button.", "6.4"],
+      ["Focus a Sound without triggering it", "[SELECT] + [Pad]", "", "9.2.2"],
+      ["Open Macro controls", "[MACRO]", "", "13.3.1"],
+      ["Define new Macros", "[SHIFT] + [MACRO]", "SET", "5.1.1"]
+    ]},
+    { title: "Project & power", items: [
+      ["Quick-save the Project", "[SHIFT] + [FILE]", "SAVE", "5.1.1"],
+      ["Open the File menu", "[FILE]", "New, Save As, Save Copy, Export Audio, Storage, Recent, Load.", "7.2"],
+      ["Power on", "[FILE]", "The power button doubles as FILE.", "5.1.1"],
+      ["Shut down", "Hold [FILE]", "", "5.1.1"]
+    ]},
+    { title: "Entering text", items: [
+      ["Pick a character", "Turn [4-D encoder]", "Push up/down to change line.", "6.12"],
+      ["Enter the character", "Press [4-D encoder]", "", "6.12"],
+      ["Space / Backspace", "[Button 5] / [Button 6]", "", "6.12"],
+      ["Cancel / Confirm", "[Button 7] / [Button 8]", "", "6.12"]
+    ]}
+  ]
+},
+{
+  id: "transport", title: "Transport",
+  blurb: "Playback, looping, tempo, metronome and grids.",
+  groups: [
+    { title: "Playback", items: [
+      ["Start / stop playback", "[PLAY]", "", "5.1.5"],
+      ["Stop", "[STOP]", "", "5.1.5"],
+      ["Restart from start of loop", "[RESTART]", "", "5.1.5"],
+      ["Follow the playhead", "[FOLLOW]", "Displays (and Step-mode pads) page along with playback.", "6.7.1"],
+      ["Choke all playing notes (panic)", "[SHIFT] + [MUTE]", "Cuts all voices instantly. Also stops long samples.", "11.2.6"]
+    ]},
+    { title: "Loop", items: [
+      ["Loop on / off", "[SHIFT] + [RESTART]", "", "5.1.5"],
+      ["Move the whole loop", "Hold [SHIFT] + [RESTART] + turn [4-D encoder]", "", "5.1.5"],
+      ["Move only the loop end", "Hold [SHIFT] + [RESTART] + push & turn [4-D encoder]", "The displays also show extra loop controls while held.", "5.1.5"]
+    ]},
+    { title: "Tempo & metronome", items: [
+      ["Tap tempo", "Tap [TAP] repeatedly", "§11.1.1 describes this as SHIFT + TAP; the overview in §5.1.5 says TAP alone.", "5.1.5"],
+      ["Metronome on / off", "[SHIFT] + [TAP]", "METRO", "5.1.5"],
+      ["Set tempo", "[TEMPO] → turn [4-D encoder]", "Hold SHIFT for finer steps. Press TEMPO again to exit.", "6.9"],
+      ["Scrub through the song", "Hold [SHIFT] + turn [4-D encoder]", "Steps by the Arrange Grid. Add a push for smaller steps.", "6.7.2"]
+    ]},
+    { title: "Grids", items: [
+      ["Open Grid mode", "[SHIFT] + [FOLLOW]", "Pinned by default.", "5.1.5"],
+      ["Perform grid (Scene/Section jump timing)", "[SHIFT] + [FOLLOW] → [Button 2] → [Pad]", "e.g. Pad 9 = 1/4 note.", "6.8.1"],
+      ["Arrange grid", "[SHIFT] + [FOLLOW] → [Button 3] → [Pad]", "Pad 16 = Off. Buttons 5–7 also cycle values.", "17.4"],
+      ["Quick grid (pattern lengths)", "[SHIFT] + [FOLLOW] → [Button 3] → turn [Knob 4]", "", "17.5"],
+      ["Step grid", "[SHIFT] + [FOLLOW] → [Button 4] → [Pad]", "Pad 16 = Off. Buttons 5–8 cycle each column.", "11.1.2"],
+      ["Nudge grid", "[SHIFT] + [FOLLOW] → [Button 4] → turn [Knob 4]", "", "11.1.2"]
+    ]},
+    { title: "Footswitch (PEDAL socket)", items: [
+      ["Start / stop playback", "Pedal 1", "Dual footswitch.", "4.5"],
+      ["Engage / disengage recording", "Pedal 2", "", "4.5"]
+    ]}
+  ]
+},
+{
+  id: "pattern", title: "Pattern / Scene",
+  blurb: "Managing Patterns, Clips and Scenes in Ideas view. For Sections see Arranger.",
+  groups: [
+    { title: "Patterns", items: [
+      ["Enter Pattern mode", "Hold [PATTERN]", "Pin with Button 1.", "5.1.6"],
+      ["Select or create a Pattern", "Hold [PATTERN] + [Pad]", "Dim pad = existing Pattern; unlit pad = new empty Pattern. Button 7/8 = Pattern bank.", "17.2.3"],
+      ["Set Pattern length", "Hold [PATTERN] + turn [Knob 4]", "SHIFT for finer steps.", "11.1.3"],
+      ["Choose length before recording", "Hold [REC]", "Pattern Preset mode.", "5.1.5"],
+      ["Double the current Pattern", "[SHIFT] + [DUPLICATE]", "", "5.1.6"],
+      ["Double a chosen Pattern", "[PATTERN] → [Pad] → [Button 3]", "DOUBLE", "12.2.5"],
+      ["Duplicate a Pattern to another slot", "Hold [PATTERN] + hold [DUPLICATE] → source [Pad] → target [Pad]", "", "12.2.8"],
+      ["Clear a Pattern (remove all events)", "Select Pattern → [SHIFT] + [Pad 9]", "With no events selected, CLEAR empties the whole Pattern.", "12.2.6"],
+      ["Delete a Pattern", "[PATTERN] → [Pad] → [Button 6]", "DELETE", "12.2.7"],
+      ["Remove a Pattern from the Scene", "[PATTERN] → [Pad] → [Button 2]", "REMOVE (Ideas view). The Pattern itself is kept.", "17.2.4"]
+    ]},
+    { title: "Pattern ↔ Clip view", items: [
+      ["Pattern view", "[PATTERN] → [Button 1]", "Press Button 1 again to pin/unpin.", "12.1"],
+      ["Clip view", "[PATTERN] → [Button 2]", "Switches to Song mode.", "12.1"],
+      ["Clip mode shortcut", "[SHIFT] + [PATTERN]", "", "5.1.6"]
+    ]},
+    { title: "Clips (Song view)", items: [
+      ["Create a Clip", "[SHIFT] + [PATTERN] → [Button 5]", "CREATE", "12.3.1"],
+      ["Delete a Clip", "[SHIFT] + [PATTERN] → [Button 6]", "DELETE", "12.3.2"],
+      ["Double a Clip", "[SHIFT] + [PATTERN] → [Button 3]", "DOUBLE", "12.3.3"],
+      ["Duplicate a Clip", "[SHIFT] + [PATTERN] → [Button 4]", "DUPLICATE", "12.3.4"],
+      ["Clear a Clip", "Select Clip with [◀ Page] / [Page ▶] → [SHIFT] + [Pad 9]", "", "12.3.5"],
+      ["Select a Clip", "Turn [4-D encoder]", "In Clip view.", "12.3.8"],
+      ["Change Clip length", "Push & turn [4-D encoder]", "Or turn Knob 4.", "12.3.6"],
+      ["Change Clip start", "Turn [Knob 3]", "SHIFT ignores the Arrange Grid.", "12.3.7"],
+      ["Move a Clip", "Nudge [4-D encoder] left / right", "Moves by Arrange Grid; hold SHIFT to move by Step Grid.", "12.3.8"]
+    ]},
+    { title: "Scenes (Ideas view)", items: [
+      ["Enter Scene mode", "[SCENE]", "Pin with SCENE + Button 1.", "17.2.1"],
+      ["Create an empty Scene", "[SCENE] + unlit [Pad]", "", "17.2.2"],
+      ["Select / trigger a Scene", "[SCENE] + dim [Pad]", "Jumps per the Perform Grid if playing.", "17.2.5"],
+      ["Assign a Pattern to a Scene", "[SCENE] + Scene [Pad] → [Group A–H] → hold [PATTERN] + [Pad]", "", "17.2.3"],
+      ["Duplicate a Scene", "[SCENE] → source [Pad] → unlit [Pad]", "As written in §17.2.7. Duplicate mode (hold DUPLICATE) also duplicates Scenes.", "17.2.7"],
+      ["Delete a Scene", "Hold [SCENE] → [Pad] → [Button 6]", "DELETE", "17.2.6"],
+      ["Make a Scene unique", "Hold [SCENE] → [Pad] → [Button 2]", "UNIQUE: copies the Scene and its Patterns.", "17.2.10"],
+      ["Change Scene colour", "Hold [SCENE] → [Pad] → turn [Knob 1]", "", "17.2.12"],
+      ["Previous / next Scene bank", "[SCENE] + [Button 7] / [Button 8]", "", "17.2.8"],
+      ["Delete a Scene bank", "Hold [SCENE] + [SHIFT] + [Button 6]", "", "17.2.9"],
+      ["Append Scene(s) to the arrangement", "Hold [SCENE] → [Button 3] → [Pad] (more pads to add more)", "APPEND: added as Sections at the end of the Arranger.", "17.2.11"],
+      ["Scene retrigger on / off", "[SCENE] → turn [Knob 1]", "RETRIGGER, Ideas view.", "6.8.1"]
+    ]}
+  ]
+},
+{
+  id: "recording", title: "Recording",
+  blurb: "Recording Patterns live or in Step mode, Note Repeat, Arp, and modulation.",
+  groups: [
+    { title: "Recording", items: [
+      ["Record (during playback)", "[REC]", "Press REC again to stop recording.", "5.1.5"],
+      ["Record with count-in", "[SHIFT] + [REC]", "From stopped. Metronome sounds during count-in.", "5.1.5"],
+      ["Start playback and record", "[REC] + [PLAY]", "Press STOP to stop.", "11.2.2"]
+    ]},
+    { title: "Pad input modes", items: [
+      ["Group (drum) mode", "[PAD MODE]", "", "5.1.6"],
+      ["Keyboard mode", "[KEYBOARD]", "", "5.1.6"],
+      ["Chords mode", "[CHORDS]", "", "5.1.6"],
+      ["Step sequencer mode", "[STEP]", "", "5.1.6"],
+      ["Switch pad mode without changing the displays", "[SHIFT] + [PAD MODE] / [KEYBOARD] / [CHORDS] / [STEP]", "", "5.1.6"],
+      ["Fixed velocity on / off", "[FIXED VEL]", "", "5.1.6"],
+      ["16 Velocities (one sound, 16 velocities)", "[SHIFT] + [FIXED VEL]", "Group mode only.", "5.1.6"]
+    ]},
+    { title: "Keyboard & scales", items: [
+      ["Octave down / up", "[KEYBOARD] → [Button 5] / [Button 6]", "", "11.3.4"],
+      ["Semitone down / up (root note)", "[KEYBOARD] → [Button 7] / [Button 8]", "", "11.3.4"],
+      ["Scale bank / scale type", "[KEYBOARD] → turn [Knob 1] / [Knob 2]", "", "11.3.4"],
+      ["Chord type", "[CHORDS] → turn [Knob 3] / [Knob 4]", "", "5.1.6"]
+    ]},
+    { title: "Step sequencing", items: [
+      ["Pick the Sound to sequence", "[STEP] → [SELECT] + [Pad]", "", "11.2.3"],
+      ["Add / remove a step", "[Pad]", "In Step mode.", "11.2.3"],
+      ["Record modulation on a step", "Hold step [Pad] + turn [Knob 1–8]", "Button 2/3 = Group/Sound level.", "11.4.1"]
+    ]},
+    { title: "Note Repeat & Arp", items: [
+      ["Note Repeat", "Hold [NOTE REPEAT] + hold [Pad]", "Pads in Group mode.", "11.2.2"],
+      ["Repeat rate / unit / gate", "Hold [NOTE REPEAT] + turn [Knob 3] / [Knob 4] / [Knob 8]", "", "11.2.2"],
+      ["Rate presets", "Hold [NOTE REPEAT] + [Button 5–8]", "", "11.2.2"],
+      ["Pin Note Repeat / Arp", "[NOTE REPEAT] + [Button 1]", "", "5.1.3"],
+      ["Keep running outside the mode (Lock)", "[NOTE REPEAT] → [Button 2]", "LOCK", "11.2.2"],
+      ["Latch notes (Hold)", "[NOTE REPEAT] → [Button 3]", "HOLD", "11.2.2"],
+      ["Reset gate", "[NOTE REPEAT] → [Button 4]", "GATE RESET", "11.2.2"],
+      ["Arpeggiator (switches pads to Keyboard)", "[SHIFT] + [NOTE REPEAT]", "Also toggles Arp LOCK at any time.", "11.3.6"],
+      ["Arp type / rate / unit / sequence / octaves", "Turn [Knob 2] / [Knob 3] / [Knob 4] / [Knob 5] / [Knob 6]", "In Arp mode. Knob 7 = Dynamic, Knob 8 = Gate. Page 2 = Advanced and Range.", "11.3.6"]
+    ]},
+    { title: "Modulation & automation", items: [
+      ["Record parameter modulation", "Hold [AUTO] + turn [Knob 1–8]", "While playing, in CHANNEL or PLUG-IN view.", "11.4"],
+      ["Erase modulation for one parameter", "Hold [ERASE] + turn that [Knob]", "", "11.4"],
+      ["Clear all modulation (focused Sound/Group)", "[SHIFT] + [Pad 10]", "CLEAR AUTO", "11.4"],
+      ["Record Perform FX automation", "Hold [AUTO] + slide on Smart Strip", "", "16.3"],
+      ["Record pitch bend / modulation", "[PITCH] or [MOD] + Smart Strip, then [REC]", "", "5.1.3"]
+    ]}
+  ]
+},
+{
+  id: "editing", title: "Editing",
+  blurb: "Selecting, quantising, transposing, copying and erasing events.",
+  groups: [
+    { title: "Selecting events", items: [
+      ["Events mode", "[EVENTS]", "Edit position, pitch, velocity and length.", "5.1.6"],
+      ["Select all events of one pad", "[EVENTS] + [Pad]", "", "5.1.6"],
+      ["Select all events of one pad (alt)", "[SHIFT] + [SELECT] + [Pad]", "In Keyboard mode: all notes at that pitch.", "5.1.6"]
+    ]},
+    { title: "Pad edit commands (act on selection, or whole Pattern)", items: [
+      ["Quantize", "[SHIFT] + [Pad 5]", "Snaps to the Step Grid.", "12.2.4"],
+      ["Quantize 50%", "[SHIFT] + [Pad 6]", "Repeat to tighten gradually.", "12.2.4"],
+      ["Clear selected events", "[SHIFT] + [Pad 9]", "CLEAR", "12.2.1"],
+      ["Copy events", "[SHIFT] + [Pad 11]", "COPY", "12.2.10"],
+      ["Paste events", "[SHIFT] + [Pad 12]", "PASTE. Works across Patterns.", "12.2.10"],
+      ["Cut events", "[SHIFT] + [Pad 11] → [SHIFT] + [Pad 9]", "Copy, then clear.", "12.2.10"],
+      ["Transpose −1 / +1 semitone", "[SHIFT] + [Pad 13] / [Pad 14]", "", "12.2.9"],
+      ["Transpose −1 / +1 octave", "[SHIFT] + [Pad 15] / [Pad 16]", "", "12.2.9"]
+    ]},
+    { title: "Erasing", items: [
+      ["Erase all events of a pad", "[EVENTS] + [ERASE] + [Pad]", "Lit pads show what has events. Hold and tap several pads.", "12.2.1"],
+      ["Erase all events of a pad (alt)", "[ERASE] + [SELECT] + [Pad]", "", "5.1.6"],
+      ["Erase events while playing", "Hold [ERASE] + hold [Pad]", "Deletes as the playhead passes.", "12.2.1"],
+      ["Erase a whole Group while playing", "Hold [ERASE] + hold [Group A–H]", "", "12.2.1"],
+      ["Erase step by step when stopped", "Hold [ERASE] + turn [4-D encoder]", "Moves by Step Grid, deleting selected Sounds' events on the way.", "12.2.1"]
+    ]},
+    { title: "Step-mode quick edit", items: [
+      ["Select steps", "[STEP] → [Pad]s", "Or pick single steps with the 4-D encoder.", "12.2.2"],
+      ["Nudge position", "Turn [Knob 1]", "Or push the 4-D encoder left/right.", "12.2.2"],
+      ["Pitch", "[Button 3] → turn [Knob 2]", "KEYBOARD view.", "12.2.2"],
+      ["Velocity", "Turn [Knob 3]", "Also applies to new steps.", "12.2.2"],
+      ["Length", "Turn [Knob 4]", "", "12.2.2"],
+      ["Follow long Patterns", "[Button 5]", "FOLLOW", "12.2.2"],
+      ["Quick edit: velocity / position / tune of selected events", "[VOLUME] / [SWING] / [TEMPO] → turn [4-D encoder]", "In Step mode.", "5.1.2"]
+    ]},
+    { title: "Variation & swing", items: [
+      ["Variation (Humanize / Random)", "[SELECT] + [Pad] → [VARIATION]", "Pin with Button 1, then Apply.", "12.2.11"],
+      ["Master swing", "[SWING] → turn [4-D encoder]", "", "11.2.4"],
+      ["Group swing", "[SWING] → hold [Group A–H] + turn [4-D encoder]", "", "11.2.4"],
+      ["Sound swing", "[SWING] → hold [Pad] + turn [4-D encoder]", "", "11.2.4"]
+    ]}
+  ]
+},
+{
+  id: "performance", title: "Performance",
+  blurb: "Lock snapshots, the Smart Strip and Perform FX.",
+  groups: [
+    { title: "Lock snapshots", items: [
+      ["Take a snapshot", "[LOCK]", "From CHANNEL or PLUG-IN view.", "11.5.1"],
+      ["Recall the snapshot", "[LOCK] (again)", "Press LOCK again later to update it.", "11.5.1"],
+      ["Extended Lock (64 snapshots on pads)", "[SHIFT] + [LOCK]", "", "11.5.2"],
+      ["Recall a stored snapshot", "[SHIFT] + [LOCK] → [Pad]", "Button 7/8 = snapshot bank.", "11.5.4"],
+      ["Update a snapshot", "[SHIFT] + [LOCK] → [Pad] → [Button 5]", "UPDATE", "11.5.3"],
+      ["Delete a snapshot", "[SHIFT] + [LOCK] → [Button 6] → [Pad]", "DELETE", "11.5.6"],
+      ["Morph between snapshots", "[SHIFT] + [LOCK] → turn [Knob 1]", "MORPH on, then set mode and time.", "11.5.5"]
+    ]},
+    { title: "Smart Strip", items: [
+      ["Pitch bend", "[PITCH] + slide", "", "6.11.1"],
+      ["Modulation (CC 1)", "[MOD] + slide", "", "6.11.2"],
+      ["Control Perform FX", "[PERFORM] + slide", "", "5.1.3"],
+      ["Choose a Perform FX for the Group", "[SHIFT] + [PERFORM]", "FX SELECT", "5.1.3"],
+      ["Strum notes / sounds", "[NOTES] + hold [Pad]s + slide", "No pads held = all pads.", "6.11.3"]
+    ]}
+  ]
+},
+{
+  id: "sampling", title: "Sampling",
+  blurb: "Recording, editing, slicing and mapping samples in the Sampler.",
+  groups: [
+    { title: "Record", items: [
+      ["Open the Sampler", "[SAMPLING]", "", "18.1"],
+      ["Record page", "[SAMPLING] → [Button 1]", "", "18.2.1"],
+      ["Source / input", "Turn [Knob 1] / [Knob 2]", "Ext. Stereo, Ext. Mono or Internal.", "18.2.3"],
+      ["Recording mode (Detect / Sync / Loop / Auto)", "[Button 1] → [Page ▶] → turn [Knob 1]", "Page 2.", "18.2.2"],
+      ["Input monitoring", "[Button 1] → [Page ▶] [Page ▶] → turn [Knob 1]", "Page 3.", "18.2.4"],
+      ["Arm / start / stop recording", "[Button 5]", "START / STOP", "18.2.5"],
+      ["Previous / next take", "[Button 7] / [Button 8]", "", "18.2.7"],
+      ["Delete take", "[Button 6]", "", "18.2.7"]
+    ]},
+    { title: "Footswitch sampling (pin the recording page first)", items: [
+      ["Start (waits for sync point)", "Press footswitch", "", "18.2.6"],
+      ["Cancel before it starts / stop (Free length)", "Press footswitch again", "", "18.2.6"],
+      ["Abort a running recording", "Double-press footswitch", "", "18.2.6"],
+      ["Undo a finished recording", "Hold footswitch", "", "18.2.6"]
+    ]},
+    { title: "Edit", items: [
+      ["Edit page", "[SAMPLING] → [Button 2]", "", "18.4.1"],
+      ["Zoom / scroll waveform", "Turn [Knob 5] / [Knob 6]", "", "18.4.1"],
+      ["Start / end (play range or selection)", "Turn [Knob 1] / [Knob 2]", "Page 1 = play range, Page 2 = selection. SHIFT for fine.", "18.4.1"],
+      ["Choose audio function", "[Button 5] / [Button 6]", "Truncate, Normalize, Reverse, Fades, Cut, Copy, Paste, Stretch…", "18.4.2"],
+      ["Apply audio function", "[Button 8]", "", "18.4.2"],
+      ["Stretch settings", "[Button 7]", "When STRETCH is selected.", "18.4.2"]
+    ]},
+    { title: "Slice", items: [
+      ["Slice page", "[SAMPLING] → [Button 3]", "", "18.5.2"],
+      ["Audition a slice", "[Pad]", "", "18.5.3"],
+      ["Previous / next 16 slices on pads", "[SHIFT] + [Button 7] / [Button 8]", "", "18.5.3"],
+      ["Live slicing", "Turn [Knob 1] to Manual → [Pad 1] → tap following pads", "", "18.5.4"],
+      ["Stop playback of a long sample", "[SHIFT] + [MUTE]", "", "18.5.4"],
+      ["Edit a slice", "[Page ▶] → [Knob 1] (slice) / [Knob 3] (start) / [Knob 4] (end)", "", "18.5.6"],
+      ["Split / remove / delete all", "[Button 5] / [Button 6] / [Button 7]", "", "18.5.6"],
+      ["Apply slices", "[Button 8]", "Then pick a Group (and Sound) and press Button 8 (OK). Button 7 cancels.", "18.5.7"],
+      ["Export only the selected slice", "[Button 7] → [Button 5] → target → [Button 8]", "APPLY TO → SINGLE", "18.5.8"]
+    ]},
+    { title: "Zones", items: [
+      ["Zone page", "[SAMPLING] → [Button 4]", "Pages 1–5: Play range, Loop, Tune/Mix, Envelope, Map.", "18.6.1"],
+      ["Add a sample to the map", "[Button 6] → choose sample → [Button 8]", "ADD → LOAD. Button 6 cancels in the Browser.", "18.6.3"]
+    ]}
+  ]
+},
+{
+  id: "mixer", title: "Mixer",
+  blurb: "Mix mode, levels, pan, mute and solo.",
+  groups: [
+    { title: "Mix mode", items: [
+      ["Open Mix mode", "[MIXER]", "", "14"],
+      ["Show Group channels", "Push [4-D encoder] up", "", "14.1"],
+      ["Show Sound channels", "Push [4-D encoder] down", "", "14.1"],
+      ["Next / previous 8 channels", "[◀ Page] / [Page ▶]", "", "14.1"],
+      ["Focus a channel", "[Button 1–8]", "", "14.1"],
+      ["Adjust level", "Turn [Knob 1–8]", "SHIFT for fine.", "14.2"],
+      ["Pan a Sound", "Push & turn [4-D encoder]", "", "14.2"],
+      ["Mute a channel", "[MUTE] + [Button 1–8]", "", "14.3"],
+      ["Solo a channel", "[SOLO] + [Button 1–8]", "", "14.3"]
+    ]},
+    { title: "Mute & Solo (anywhere)", items: [
+      ["Mute Sounds / Groups", "Hold [MUTE] + [Pad] / [Group A–H]", "Pin with MUTE + Button 1.", "6.10"],
+      ["Solo Sounds / Groups", "Hold [SOLO] + [Pad] / [Group A–H]", "Pin with SOLO + Button 1.", "6.10"],
+      ["Previous / next Group bank", "Hold [MUTE] or [SOLO] + [Button 3] / [Button 4]", "", "6.10"],
+      ["All on / none", "Hold [MUTE] or [SOLO] + [Button 5] / [Button 6]", "", "6.10"],
+      ["Toggle audio mute for a Sound", "Hold [MUTE] + hold [Button 8] + [Pad]", "AUDIO", "6.10"]
+    ]},
+    { title: "Quick volume & tune", items: [
+      ["Master volume", "[VOLUME] → turn [4-D encoder]", "SHIFT for fine. Press VOLUME again to exit.", "6.9"],
+      ["Group volume", "[VOLUME] → hold [Group A–H] + turn [4-D encoder]", "", "6.9"],
+      ["Sound volume", "[VOLUME] → hold [Pad] + turn [4-D encoder]", "", "6.9"],
+      ["Group tune", "[TEMPO] → hold [Group A–H] + turn [4-D encoder]", "", "6.9"],
+      ["Sound tune", "[TEMPO] → hold [Pad] + turn [4-D encoder]", "", "6.9"]
+    ]}
+  ]
+},
+{
+  id: "sounds", title: "Sounds, Groups & Plug-ins",
+  blurb: "Copying, moving, renaming and deleting Sounds and Groups; managing plug-in slots.",
+  groups: [
+    { title: "Sounds", items: [
+      ["Copy a Sound to another pad", "Hold [DUPLICATE] → source [Pad] → target [Pad]", "Button 5 (+EVENTS) also copies its Pattern events.", "9.2.6"],
+      ["Rename a Sound", "[PAD MODE] → [Pad] → [SHIFT] + [Button 5]", "RENAME", "9.2.3"],
+      ["Move a Sound", "[PAD MODE] → [Pad] → [SHIFT] + [Button 7] / [Button 8]", "MOVE", "9.2.7"],
+      ["Change Sound colour", "[PAD MODE] → [Pad] → [Page ▶] → turn [Knob 2]", "", "9.2.4"],
+      ["Delete / reset a Sound", "[SHIFT] + [ERASE] + [Pad]", "", "9.2.8"]
+    ]},
+    { title: "Groups", items: [
+      ["Create a Group", "[SHIFT] + last lit [Group] → dim white [Group]", "", "9.3.1"],
+      ["Duplicate a Group", "Hold [DUPLICATE] → source [Group] → target [Group]", "Button 5 (+EVENTS) includes Patterns. Target the dim white button to paste as a new Group.", "12.2.13"],
+      ["Rename a Group", "[PAD MODE] → [Group] → [SHIFT] + [Button 2]", "RENAME", "9.3.3"],
+      ["Move a Group", "[PAD MODE] → [Group] → [SHIFT] + [Button 3] / [Button 4]", "MOVE", "9.3.7"],
+      ["Change Group colour", "[PAD MODE] → [Group] → [Page ▶] → turn [Knob 1]", "", "9.3.4"],
+      ["Delete a Group", "[SHIFT] + [ERASE] + [Group A–H]", "", "9.3.8"]
+    ]},
+    { title: "Multi-select", items: [
+      ["Select mode", "Hold [SELECT]", "Pin with SELECT + Button 1.", "9.1.3"],
+      ["Multiple selection on / off", "Hold [SELECT] + [Button 8]", "MULTI: then tap pads or Group buttons to add.", "9.1.3"],
+      ["Select all / none", "Hold [SELECT] + [Button 5] / [Button 6]", "", "9.1.3"]
+    ]},
+    { title: "Plug-in slots (in PLUG-IN view)", items: [
+      ["Open the Plug-in browser", "[SHIFT] + [BROWSER]", "+PLUG-IN. Load into the selected slot.", "10.1.2"],
+      ["Insert a plug-in after the selected one", "[SHIFT] + [Button 3]", "INSERT", "10.1.2"],
+      ["Remove the selected plug-in", "[SHIFT] + [Button 8]", "REMOVE", "10.1.2"],
+      ["Bypass / un-bypass", "[SHIFT] + [Button 7]", "BYPASS", "10.3"],
+      ["Move plug-in up / down", "[SHIFT] + [Button 5] / [Button 6]", "", "10.5"],
+      ["Save a plug-in preset", "[SHIFT] + [Button 4]", "SAVE", "3.3"],
+      ["Open / close a Native Instruments effect window", "[SHIFT] + [Button 2]", "EDIT", "15.2.2"],
+      ["Quick Browse (recall last search)", "[Button 8]", "On the selected plug-in or Sampler.", "8.5"]
+    ]}
+  ]
+},
+{
+  id: "browser", title: "Browser",
+  blurb: "Finding and loading Projects, Groups, Sounds, presets and samples.",
+  groups: [
+    { title: "Browsing", items: [
+      ["Open / close the Browser", "[BROWSER]", "", "8.1"],
+      ["Choose file type", "[Button 1] / [Button 2]", "Projects, Groups, Sounds, Instruments, Effects, Loops, One-shots.", "8.2"],
+      ["Factory / User content", "[Button 4]", "USER", "8.3"],
+      ["Category / product / bank / sub-bank", "Turn [Knob 1] / [Knob 2] / [Knob 3] / [Knob 4]", "Turn fully left for All.", "8.2.1"],
+      ["Type / sub-type / mode tags", "Turn [Knob 5] / [Knob 6] / [Knob 7]", "", "8.2.1"],
+      ["Move between fields", "Push [4-D encoder] left / right", "Hold the encoder to see the tag list.", "8.1"],
+      ["Scroll the products list", "[◀ Page] / [Page ▶]", "Or push the 4-D encoder up/down.", "8.2.1"],
+      ["Scroll results", "Turn [Knob 8]", "Or turn the 4-D encoder.", "8.2"],
+      ["Scroll results 10 at a time", "Hold [SHIFT] + turn [Knob 8]", "", "8.2"],
+      ["Load", "[Button 8]", "Or press the 4-D encoder.", "8.2"],
+      ["Load previous / next result", "[Button 5] / [Button 6]", "Autoload.", "8.6.1"],
+      ["Quick Browse (recall search for focused item)", "[Button 3]", "", "8.5"],
+      ["Choose the target plug-in slot", "Hold [SHIFT] + [Button 5] / [Button 6]", "", "10.1.4"],
+      ["Delete the selected file", "[ERASE]", "", "3.4"]
+    ]},
+    { title: "Options", items: [
+      ["Prehear (audition) on / off", "[SHIFT] + [Button 8]", "Instruments and samples. Plays on the Cue bus.", "8.6.2"],
+      ["Favourites filter", "[Button 7]", "", "8.4"],
+      ["Add / remove favourite", "[SHIFT] + [Button 7]", "SET ★", "8.4.1"],
+      ["Rescan SD card / drives", "[SHIFT] + [Button 1]", "RESCAN", "8.3"],
+      ["Load Groups with Patterns", "[SHIFT] + [Button 4]", "+PATTERNS", "8.6.4"],
+      ["Load Groups with routing", "[SHIFT] + [Button 3]", "+ROUTING", "8.6.5"]
+    ]}
+  ]
+},
+{
+  id: "arranger", title: "Arranger",
+  blurb: "Ideas view, Song view and Sections.",
+  groups: [
+    { title: "Views & navigation", items: [
+      ["Ideas view", "[SHIFT] + [IDEAS] → [Button 1]", "", "17.1.1"],
+      ["Song view", "[SHIFT] + [IDEAS] → [Button 2]", "", "17.1.1"],
+      ["Zoom / scroll the Arranger", "Turn [Knob 5] / [Knob 6]", "Song view.", "17.1.2"],
+      ["Scrub through the song", "Hold [SHIFT] + turn [4-D encoder]", "Add a push for finer steps.", "6.7.2"],
+      ["Section mode", "[SCENE]", "In Song view. Pin with SCENE + Button 1.", "5.1.6"]
+    ]},
+    { title: "Sections (Song view)", items: [
+      ["Create a Section", "[SCENE] + unlit [Pad]", "", "17.3.1"],
+      ["Select a Section", "[SCENE] + dim [Pad]", "Sets the loop range to that Section.", "17.3.3"],
+      ["Assign a Scene to a Section", "Select Section → [Page ▶] → turn [4-D encoder]", "", "17.3.2"],
+      ["Move a Section", "Hold [SCENE] → [Pad] → turn [Knob 1]", "POSITION", "17.3.6"],
+      ["Change Section length", "Select Section → turn [Knob 4]", "SHIFT for finer steps.", "17.3.7"],
+      ["Reset to Auto Length", "[SHIFT] + [SCENE] → [Pad] → [Button 3]", "AUTO LENGTH", "17.3.10"],
+      ["Duplicate a Section", "Select Section → hold [SCENE] + [Button 4] → unlit [Pad]", "", "17.3.8"],
+      ["Make a Section unique", "Hold [SCENE] → [Pad] → [Button 2]", "UNIQUE", "17.3.8"],
+      ["Remove a Section", "Hold [SCENE] → [Pad] → [Button 6]", "REMOVE", "17.3.9"],
+      ["Previous / next Section bank", "Hold [SCENE] + [Button 7] / [Button 8]", "", "17.3.5"],
+      ["Delete a Section bank", "Hold [SCENE] + [SHIFT] + [Button 6]", "", "17.3.4"],
+      ["Section retrigger on / off", "[SCENE] → [Page ▶] → turn [Knob 1]", "Page 2.", "6.8.1"]
+    ]},
+    { title: "Export", items: [
+      ["Export audio (Scenes or Song)", "[FILE] → [Button 5] → [Button 8]", "Exports Ideas or Song depending on the current view and loop range. Button 7 cancels.", "7.2.7"]
+    ]}
+  ]
+},
+{
+  id: "settings", title: "Settings",
+  blurb: "Device settings, storage, network, library and modes. Open with SETTINGS, choose a page with the 4-D encoder.",
+  groups: [
+    { title: "Modes", items: [
+      ["Open Settings", "[SETTINGS]", "Select a page with the 4-D encoder.", "7.3"],
+      ["Switch to Controller / Standalone mode", "[SETTINGS] → System → [Button 4]", "", "3.7"],
+      ["Power on in Controller mode (power adapter connected)", "[SHIFT] + [FILE]", "From off, with USB connected.", "3.7"],
+      ["MIDI (controller) mode", "[SHIFT] + [CHANNEL]", "", "5.1.1"],
+      ["Choose software instance (Controller mode)", "[SHIFT] + [PLUG-IN] → turn [4-D encoder] → [Button 4]", "", "4.8"],
+      ["Hidden System options (Reset, Scan for updates)", "[SETTINGS] → System → hold [SHIFT]", "", "7.3.4"]
+    ]},
+    { title: "Storage & files", items: [
+      ["USB Storage mode (SD card on computer)", "[SETTINGS] → System → [Button 3]", "", "7.2.2"],
+      ["Leave Storage mode", "[SETTINGS] → [Button 8]", "Eject the drive on the computer first.", "7.2.2"],
+      ["Save As (Project / Group / Sound)", "[FILE] → [Button 3] → [Button 8]", "Knob 1 = type, Knob 3 = with samples.", "7.2.4"],
+      ["Format a drive", "[FILE] → [Button 6] → select → [Button 7] → [Button 8]", "Erases everything on it.", "7.2.1"],
+      ["Eject a drive", "[FILE] → [Button 6] → select → [Button 8]", "", "7.2.1"]
+    ]},
+    { title: "Network & sync", items: [
+      ["Join Wi-Fi", "[SETTINGS] → Network → [Knob 8] → [Button 8]", "Button 7 refreshes the list.", "4.2"],
+      ["Disconnect Wi-Fi", "[SETTINGS] → Network → [Button 8]", "", "4.2.1"],
+      ["Airplane mode", "[SETTINGS] → Network → turn [Knob 1]", "", "4.2.2"],
+      ["Ableton Link on / off", "[SETTINGS] → MIDI → turn [Knob 4]", "", "4.3.2"],
+      ["Receive MIDI clock", "[SETTINGS] → MIDI → turn [Knob 1]", "PLAY is disabled while receiving.", "4.4.2"]
+    ]},
+    { title: "Library", items: [
+      ["Available / Updates / Installed", "[SETTINGS] → Library → turn [Knob 1]", "", "7.1"],
+      ["Install / pause / update", "[Button 8]", "", "7.1.1"],
+      ["Cancel install", "[Button 7]", "", "7.1.1"],
+      ["Rescan library", "[Button 4]", "RESCAN", "7.1.3"]
+    ]}
+  ]
+}
+];
+
+/* ---------- rendering ---------- */
+const content = document.getElementById("content");
+const nav = document.getElementById("nav");
+const rows = [];
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function renderCombo(str, target) {
+  const parts = str.split(/(\[[^\]]+\])/);
+  for (const p of parts) {
+    if (!p) continue;
+    if (p[0] === "[" && p[p.length - 1] === "]") {
+      const label = p.slice(1, -1);
+      const k = el("kbd", null, label);
+      if (label === "SHIFT") k.classList.add("shift");
+      else if (/^Pad\b/.test(label)) k.classList.add("pad");
+      target.appendChild(k);
+    } else {
+      const pieces = p.split(/( \+ | → )/);
+      for (const piece of pieces) {
+        if (!piece) continue;
+        if (piece === " + " || piece === " → ") target.appendChild(el("span", "sep", piece.trim()));
+        else target.appendChild(document.createTextNode(piece));
+      }
+    }
+  }
+}
+
+for (const sec of DATA) {
+  const s = el("section", "area");
+  s.id = sec.id;
+  const h2 = el("h2", null, sec.title);
+  const total = sec.groups.reduce((n, g) => n + g.items.length, 0);
+  const small = el("small", null, total + " shortcuts");
+  h2.appendChild(small);
+  s.appendChild(h2);
+  s.appendChild(el("p", "blurb", sec.blurb));
+  const grid = el("div", "groups");
+  for (const g of sec.groups) {
+    const box = el("div", "group");
+    box.appendChild(el("h3", null, g.title));
+    const table = el("table");
+    const tb = el("tbody");
+    for (const [task, combo, note, ref] of g.items) {
+      const tr = el("tr");
+      const t = el("td", "task");
+      const taskSpan = el("span", "txt", task);
+      t.appendChild(taskSpan);
+      if (ref) t.appendChild(el("span", "ref", "§" + ref));
+      const c = el("td", "combo");
+      const comboWrap = el("span", "keys");
+      renderCombo(combo, comboWrap);
+      c.appendChild(comboWrap);
+      if (note) c.appendChild(el("span", "note", note));
+      tr.append(t, c);
+      tb.appendChild(tr);
+      rows.push({
+        tr, box, sec: s,
+        hay: (task + " " + combo.replace(/[\[\]]/g, "") + " " + (note || "") + " " + g.title + " " + sec.title).toLowerCase(),
+        taskSpan, task
+      });
+    }
+    table.appendChild(tb);
+    box.appendChild(table);
+    grid.appendChild(box);
+  }
+  s.appendChild(grid);
+  content.appendChild(s);
+
+  const a = el("a", null, sec.title);
+  a.href = "#" + sec.id;
+  a.dataset.id = sec.id;
+  nav.appendChild(a);
+}
+
+/* ---------- search ---------- */
+const q = document.getElementById("q");
+const box = document.getElementById("searchBox");
+const count = document.getElementById("count");
+const noresults = document.getElementById("noresults");
+const totalRows = rows.length;
+count.textContent = totalRows + " shortcuts";
+
+function highlight(span, text, terms) {
+  span.textContent = "";
+  if (!terms.length) { span.textContent = text; return; }
+  const lower = text.toLowerCase();
+  const marks = [];
+  for (const t of terms) {
+    let i = 0;
+    while (t && (i = lower.indexOf(t, i)) !== -1) { marks.push([i, i + t.length]); i += t.length; }
+  }
+  if (!marks.length) { span.textContent = text; return; }
+  marks.sort((a, b) => a[0] - b[0]);
+  const merged = [];
+  for (const m of marks) {
+    const last = merged[merged.length - 1];
+    if (last && m[0] <= last[1]) last[1] = Math.max(last[1], m[1]); else merged.push(m.slice());
+  }
+  let pos = 0;
+  for (const [a, b] of merged) {
+    if (a > pos) span.appendChild(document.createTextNode(text.slice(pos, a)));
+    span.appendChild(el("mark", null, text.slice(a, b)));
+    pos = b;
+  }
+  if (pos < text.length) span.appendChild(document.createTextNode(text.slice(pos)));
+}
+
+function applySearch() {
+  const raw = q.value.trim().toLowerCase();
+  box.classList.toggle("has-value", raw.length > 0);
+  const terms = raw.replace(/\+/g, " ").split(/\s+/).filter(Boolean);
+  let shown = 0;
+  const boxes = new Map(), secs = new Map();
+  for (const r of rows) {
+    const ok = terms.every(t => r.hay.includes(t));
+    r.tr.classList.toggle("hidden", !ok);
+    highlight(r.taskSpan, r.task, ok ? terms : []);
+    if (ok) {
+      shown++;
+      boxes.set(r.box, true);
+      secs.set(r.sec, true);
+    } else {
+      if (!boxes.has(r.box)) boxes.set(r.box, false);
+      if (!secs.has(r.sec)) secs.set(r.sec, false);
+    }
+  }
+  for (const [b, v] of boxes) b.classList.toggle("hidden", !v);
+  for (const [s, v] of secs) {
+    s.classList.toggle("hidden", !v);
+    const link = nav.querySelector('a[data-id="' + s.id + '"]');
+    if (link) link.classList.toggle("empty", !v);
+  }
+  count.textContent = terms.length ? shown + " of " + totalRows : totalRows + " shortcuts";
+  noresults.classList.toggle("show", shown === 0);
+}
+q.addEventListener("input", applySearch);
+const initial = new URLSearchParams(location.search).get("q");
+if (initial) { q.value = initial; applySearch(); }
+document.getElementById("clear").addEventListener("click", () => { q.value = ""; applySearch(); q.focus(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); q.select(); }
+  else if (e.key === "Escape" && document.activeElement === q) { q.value = ""; applySearch(); q.blur(); }
+});
+
+/* ---------- active section in nav ---------- */
+const links = [...nav.querySelectorAll("a")];
+const io = new IntersectionObserver(entries => {
+  for (const en of entries) {
+    if (en.isIntersecting) {
+      links.forEach(l => l.classList.toggle("active", l.dataset.id === en.target.id));
+      const act = nav.querySelector("a.active");
+      if (act) nav.scrollTo({ left: act.offsetLeft - nav.clientWidth / 2 + act.offsetWidth / 2 });
+    }
+  }
+}, { rootMargin: "-130px 0px -65% 0px" });
+document.querySelectorAll("section.area").forEach(s => io.observe(s));
+
+const totop = document.getElementById("totop");
+window.addEventListener("scroll", () => totop.classList.toggle("show", window.scrollY > 600), { passive: true });
+totop.addEventListener("click", () => window.scrollTo({ top: 0 }));
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Reference material (official manual PDF, not redistributable)
+reference/
+
+# macOS
+.DS_Store
