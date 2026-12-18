@@ -3,7 +3,9 @@
 A searchable, single-page cheatsheet of every hardware button combination for the
 **Native Instruments MASCHINE+** in standalone mode, organised by task rather than by button.
 
-Open `index.html` in any browser. It is one self-contained file (inline CSS and JavaScript,
+**View it online:** https://woodypianoshack.github.io/MASCHINE_resources/
+
+Or open `index.html` in any browser. It is one self-contained file (inline CSS and JavaScript,
 no external dependencies, works offline).
 
 ## What's covered
@@ -50,8 +52,9 @@ Desktop software and computer-keyboard shortcuts are deliberately left out.
 
 ## Hosting on GitHub Pages
 
-Because the page is a single `index.html`, you can publish it by enabling GitHub Pages for the
-repository (Settings → Pages → deploy from the default branch, root folder).
+The cheatsheet is published with GitHub Pages at
+**https://woodypianoshack.github.io/MASCHINE_resources/**, served from `index.html` on the
+`main` branch. Changes pushed to `main` appear there after a minute or two.
 
 ## Source and disclaimer
 
