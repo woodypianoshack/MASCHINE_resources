@@ -29,11 +29,14 @@ no external dependencies, works offline).
 
 Desktop software and computer-keyboard shortcuts are deliberately left out.
 
-## Front panel guide
+## Docs
 
-[`docs/maschine-front-panel-layout.md`](docs/maschine-front-panel-layout.md) is a text map of the
-MASCHINE+ top panel: every button, knob, pad and display, where it sits, and its SHIFT label,
-plus a quick "where is it?" index.
+- [`docs/maschine-plus-operation-manual.md`](docs/maschine-plus-operation-manual.md): condensed
+  day-to-day operation manual for standalone mode (setup, browsing, playing, recording, editing,
+  sampling, mixing, arranging, saving, gotchas and a top-shortcuts table).
+- [`docs/maschine-front-panel-layout.md`](docs/maschine-front-panel-layout.md): text map of the
+  MASCHINE+ top panel: every button, knob, pad and display, where it sits, and its SHIFT label,
+  plus a quick "where is it?" index.
 
 ## Using it
 
